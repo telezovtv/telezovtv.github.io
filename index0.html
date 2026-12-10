@@ -521,7 +521,24 @@ transform-origin: bottom center;
     from{transform:translateX(-5px) scaleY(.92);}
     to{transform:translateX(7px) scaleY(1.08);}
 }
+#moviePoster .xmas-tree-layer {
+  position: absolute;
+  z-index: 4;
+  height: 300px;
+  width: auto;
+  max-width: none;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+  animation: xmas-lights 3s ease-in-out infinite alternate;
+}
 
+@keyframes xmas-lights {
+  from { filter: brightness(1); }
+  to   { filter: brightness(1.16); }
+}
 /* Transparent, keyboard-accessible clickable character areas. */
 #moviePoster .xmas-hotspot{
     position:absolute;
@@ -1323,9 +1340,9 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
 
 <div id="moviePoster" class="xmas-poster">
 
-  <img class="xmas-scene"
-       src="/img/xmas-tvzov.webp"
-       alt="TVZOV Christmas fairytale scene">
+  <img class="xmas-tree-layer"
+       src="/img/tree.png"
+       alt="Silver Christmas tree">
 
   <div class="xmas-snow" aria-hidden="true"></div>
   <div class="xmas-snowbank" aria-hidden="true"></div>
