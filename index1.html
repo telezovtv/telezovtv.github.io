@@ -1177,29 +1177,9 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
   object-fit: cover;     /* Fills 510x290 completely */
   display: block;        /* Removes tiny bottom inline whitespace */
   pointer-events: none; 
-  z-index: 9;
+  z-index: 2;
 }
 /* Falling snow */
-.xmas-snow {
-  position: absolute;
-  top: -150px;       /* Extra buffer above for seamless looping */
-  left: 0;
-  width: 510px;
-  height: 290px;     /* 290px container + 150px buffer */
-  z-index: 10;
-  pointer-events: none;
-  opacity: .85;
-  background-image:
-    radial-gradient(2px 2px at 20px 30px, white 98%, transparent),
-    radial-gradient(2px 2px at 80px 90px, white 98%, transparent),
-    radial-gradient(3px 3px at 150px 50px, white 98%, transparent),
-    radial-gradient(2px 2px at 220px 120px, white 98%, transparent),
-    radial-gradient(3px 3px at 300px 40px, white 98%, transparent),
-    radial-gradient(2px 2px at 400px 100px, white 98%, transparent),
-    radial-gradient(2px 2px at 480px 60px, white 98%, transparent);
-  background-size: 510px 150px;
-  animation: xmasFall 5s linear infinite;
-}
 
 	</style><script>
   window.console = window.console || function(t) {};
@@ -1388,8 +1368,6 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
     <source src="/img/xmas-dance.webm" type="video/webm">
 </video>
 
-  <div class="xmas-snow" aria-hidden="true"></div>
-  <div class="xmas-snowbank" aria-hidden="true"></div>
 <!-- Random text layer -->
 <div id="wordLayer"></div>
 
