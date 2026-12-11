@@ -1167,10 +1167,15 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
   position: relative;
   overflow: hidden;
 }
-		.xmas-dance {
-  position: absolute;	
+.xmas-dance-layer {
+  position: absolute;
+  top: 0;        
+  left: 0;
   width: 510px;
-  height: auto;
+  height: 290px;
+  object-fit: cover;     /* Fills 510x290 completely */
+  display: block;        /* Removes tiny bottom inline whitespace */
+  pointer-events: none; 
   z-index: 2;
 }
 /* Falling snow */
