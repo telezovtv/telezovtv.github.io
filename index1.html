@@ -1161,11 +1161,12 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
 
     outline: none;
 }
-		#moviePoster.xmas-poster {
+#moviePoster.xmas-poster {
   width: 510px;
   height: 290px;
   position: relative;
   overflow: hidden;
+  display: block; /* Use inline-block if left/right divs are inline siblings */
 }
 .xmas-dance-layer {
   position: absolute;
@@ -1176,12 +1177,15 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
   object-fit: cover;     /* Fills 510x290 completely */
   display: block;        /* Removes tiny bottom inline whitespace */
   pointer-events: none; 
-  z-index: 2;
+  z-index: 11;
 }
 /* Falling snow */
 .xmas-snow {
   position: absolute;
-  inset: -30px 0 0;
+  top: -150px;       /* Extra buffer above for seamless looping */
+  left: 0;
+  width: 510px;
+  height: 440px;     /* 290px container + 150px buffer */
   z-index: 4;
   pointer-events: none;
   opacity: .85;
@@ -1195,11 +1199,6 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
     radial-gradient(2px 2px at 480px 60px, white 98%, transparent);
   background-size: 510px 150px;
   animation: xmasFall 5s linear infinite;
-}
-
-@keyframes xmasFall {
-  from { transform: translateY(-20px); }
-  to { transform: translateY(170px); }
 }
 
 	</style><script>
