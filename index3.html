@@ -1554,7 +1554,7 @@ const CLICKABLE_Anmation = {
 
 };	
 	
-function buildClickableAnimation(layer, config) { // buildClickableAnimation(layer, CLICKABLE_Anmation);
+function buildClickableAnimation(layer, config) { 
 
     for (var key in config) {
 
@@ -1774,33 +1774,50 @@ const linkData = CLICKABLE_WORDS[wordText];
     }
 }
 
-
 /* CLICK HANDLER */
 
 document.getElementById("wordLayer")
 .addEventListener("click", function(e){
 
-    const link = e.target.closest(
-        ".word-clickable a"
-    );
+    var el = e.target;
 
-    if(!link) return;
+    // Find clicked link, including clicks on the image
+    while(el && el !== this && el.tagName !== "A"){
+        el = el.parentNode;
+    }
 
-    // Same-page or external-page navigation
-    const url = new URL(link.href, location.href);
+    if(!el || el === this) return;
+
+    // Christmas animation link
+    if(el.className.indexOf("xmas-animation-link") !== -1){
+        return; // Browser follows the link normally
+    }
+
+    // Matrix clickable words only
+    if(el.parentNode.className.indexOf("word-clickable") === -1){
+        return;
+    }
+
+    var url = new URL(el.href, location.href);
 
     if(url.pathname !== location.pathname){
-
-        return; // Browser follows the link normally
+        return;
     }
 
     e.preventDefault();
     e.stopPropagation();
 
-    const target = link.dataset.target;
+    var target = el.getAttribute("data-target");
 
-    const card = document.querySelector(
-        `.program[data-id="${CSS.escape(target)}"]`
+    if(!target){
+        var match = el.href.match(/[?&]target=([^&]+)/);
+        if(match) target = decodeURIComponent(match[1]);
+    }
+
+    if(!target) return;
+
+    var card = document.querySelector(
+        '.program[data-id="' + target + '"]'
     );
 
     if(!card) return;
@@ -1816,35 +1833,11 @@ document.getElementById("wordLayer")
 
     card.classList.add("word-target-highlight");
 
-    setTimeout(() => {
+    setTimeout(function(){
         card.classList.remove("word-target-highlight");
     }, 2500);
 
 });
-
-function moveSomeWords(){
-
-    const words =
-        document.querySelectorAll(".word");
-
-    words.forEach(word=>{
-
-        if(Math.random() < 0.15){
-
-            word.style.left =
-                Math.random()*510 + "px";
-
-            word.style.top =
-                Math.random()*290 + "px";
-			
-			word.style.opacity =
-                0.2 + Math.random()*0.6;
-        }
-    });
-}
-buildWords();
-
-setInterval(moveSomeWords,4000);
 	</script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
