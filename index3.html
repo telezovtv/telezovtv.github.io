@@ -1583,6 +1583,7 @@ function buildClickableAnimation(layer, config) {
         a.style.bottom = (anim.bottom + anim.adjustY) + "px";
         a.style.width = anim.width + "px";
         a.style.height = anim.height + "px";
+		a.style.zIndex = "1000";
         a.style.display = "block";
 
         var img = document.createElement("img");
