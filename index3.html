@@ -1553,7 +1553,8 @@ const CLICKABLE_Anmation = {
     }
 
 };	
-function buildClickableAnimation(layer, config) {
+	
+function buildClickableAnimation(layer, config) { // buildClickableAnimation(layer, CLICKABLE_Anmation);
 
     for (var key in config) {
 
@@ -1603,9 +1604,15 @@ function buildWords(){
     const layer = document.getElementById("wordLayer");
 
     layer.innerHTML = "";
-	buildClickableAnimation(layer, CLICKABLE_Anmation);
 
-    for(let i=0;i<400;i++){
+    // Animation is isolated from the Matrix script
+    try {
+        buildClickableAnimation(layer, CLICKABLE_Anmation);
+    } catch(e) {
+        console.log("Christmas animation error:", e);
+    }
+
+    for(let i=0;i<260;i++){
 
         const span = document.createElement("span");
 
