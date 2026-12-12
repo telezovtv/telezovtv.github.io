@@ -1778,23 +1778,30 @@ const linkData = CLICKABLE_WORDS[wordText];
 }
 
 
+
 /* CLICK HANDLER */
 
 document.getElementById("wordLayer")
 .addEventListener("click", function(e){
 
+    // CHRISTMAS GIF: allow normal link navigation
+    const animLink = e.target.closest(".xmas-animation-link");
+
+    if(animLink){
+        return;
+    }
+
+    // MATRIX WORD LINKS
     const link = e.target.closest(
         ".word-clickable a"
     );
 
     if(!link) return;
 
-    // Same-page or external-page navigation
     const url = new URL(link.href, location.href);
 
     if(url.pathname !== location.pathname){
-
-        return; // Browser follows the link normally
+        return;
     }
 
     e.preventDefault();
@@ -1827,24 +1834,19 @@ document.getElementById("wordLayer")
 
 function moveSomeWords(){
 
-    const words =
-        document.querySelectorAll(".word");
+    const words = document.querySelectorAll(".word");
 
     words.forEach(word=>{
 
         if(Math.random() < 0.15){
 
-            word.style.left =
-                Math.random()*510 + "px";
-
-            word.style.top =
-                Math.random()*290 + "px";
-			
-			word.style.opacity =
-                0.2 + Math.random()*0.6;
+            word.style.left = Math.random()*510 + "px";
+            word.style.top = Math.random()*290 + "px";
+            word.style.opacity = 0.2 + Math.random()*0.6;
         }
     });
 }
+
 buildWords();
 
 setInterval(moveSomeWords,4000);
