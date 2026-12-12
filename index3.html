@@ -1531,7 +1531,28 @@ const CLICKABLE_WORDS = {
     // }
 
 };	
-	
+const CLICKABLE_Anmation = {
+
+    1: {
+        src: "/img/xmas-dance-gf.gif", // or APNG filename
+
+        width: 255,
+        height: 145,
+
+        left: 5,
+        bottom: 5,
+
+        // Fine positioning corrections
+        adjustX: 0,  // + right / - left
+        adjustY: 0,  // + up / - down
+
+        type: "mult",
+        url: "https://tvzov.pages.dev/tv/mult",
+        target: "rafinya6",
+        chance: 1.0
+    }
+
+};	
 	function buildClickableAnimation(layer, config) {
 
     Object.values(config).forEach(anim => {
@@ -1580,28 +1601,7 @@ const CLICKABLE_WORDS = {
 	
 	
 function buildWords(){
-const CLICKABLE_Anmation = {
 
-    1: {
-        src: "/img/xmas-dance-gf.gif", // or APNG filename
-
-        width: 255,
-        height: 145,
-
-        left: 5,
-        bottom: 5,
-
-        // Fine positioning corrections
-        adjustX: 0,  // + right / - left
-        adjustY: 0,  // + up / - down
-
-        type: "mult",
-        url: "https://tvzov.pages.dev/tv/mult",
-        target: "rafinya6",
-        chance: 1.0
-    }
-
-};
     const layer = document.getElementById("wordLayer");
 
     layer.innerHTML = "";
