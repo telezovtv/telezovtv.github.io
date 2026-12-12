@@ -1186,12 +1186,15 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
     outline: none;
 }
 .xmas-cartoon-link {
-  position: absolute;
-  display: block;
-  z-index: 10;
+display: block;       /* Prevents the <a> tag from collapsing to 0x0 */
+  position: relative;   /* Anchors absolute children inside the link */
+  width: 100%;          /* Matches .xmas-video-frame width (e.g., 510px) */
+  height: 100%;         /* Matches .xmas-video-frame height (e.g., 290px) */
+  text-decoration: none;
+  z-index: 10;          /* Keeps the clickable link above background layers */
   cursor: pointer;
 }
-
+		
 .xmas-cartoon-link .xmas-hover-text {
   position: absolute;
   bottom: 100%;
