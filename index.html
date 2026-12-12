@@ -677,29 +677,32 @@ transform-origin: bottom center;
     inset: 0;
     width: 510px;
     height: 290px;
-	 background: transparent;
+    background: transparent;
     pointer-events: none;
     overflow: visible;
     z-index: 5;
 }
+
+/* CLICKABLE GIF LINK */
 #moviePoster .xmas-cartoon-link {
-    pointer-events: auto;
-    position: absolute;
-    z-index: 6;
-}
-/* CHRISTMAS VIDEO */
-#moviePoster .xmas-dance-layer {
     position: absolute;
     bottom: 0;
     left: 0;
-
     width: 255px;
     height: 145px;
+    display: block;
+    pointer-events: auto;
     z-index: 6;
+}
+
+/* CHRISTMAS GIF */
+#moviePoster .xmas-dance-layer {
+    width: 255px;
+    height: 145px;
     object-fit: contain;
     display: block;
-      pointer-events: auto;
-}		
+    pointer-events: auto;
+}	
 /* TEXT LAYER */
 
 #wordLayer{
