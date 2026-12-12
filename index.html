@@ -470,26 +470,31 @@ transform-origin: bottom center;
 }
 
 .bg1{
+	z-index: 2;
     background-image:url("/img/overlay2.png");
     animation-name:fade1, drift1;
 }
 
 .bg2{
+	z-index: 2;
     background-image:url("/img/ss1.png");
     animation-name:fade2, drift2;
 }
 
 .bg3{
+	z-index: 2;
     background-image:url("/img/ss2.png");
     animation-name:fade3, drift3;
 }
 
 .bg4{
+	z-index: 2;
     background-image:url("/img/ss3.png");
     animation-name:fade4, drift4;
 }
 
 .bg5{
+	z-index: 2;
     background-image:url("/img/ss4.png");
     animation-name:fade5, drift5;
 }
@@ -1187,40 +1192,7 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
 
     outline: none;
 }
-.xmas-cartoon-link {
-  display: block;
-  position: relative;
-  width: 105px;
-  height: 95%;
-  left:0px;
-  text-decoration: none;
-  z-index: 10;
-  cursor: pointer;
-  pointer-events: auto; /* Overrides pointer-events: none on parent containers */
-}
-		
-.xmas-cartoon-link .xmas-hover-text {
-  position: absolute;
-  	bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  padding: 7px 12px;
-  border-radius: 20px;
-  background: rgba(15, 25, 40, .92);
-  color: #fff;
-  font-size: 12px;
-  white-space: nowrap;
-  opacity: 0;
-  transition: .25s ease;
-  pointer-events: none;
-  z-index: 20;
-}
 
-.xmas-cartoon-link:hover .xmas-hover-text {
-  opacity: 1;
-
-  transform: translateX(-50%) translateY(0);
-}
 
 	</style><script>
   window.console = window.console || function(t) {};
@@ -1400,10 +1372,7 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
 
 </svg>
 <div class="xmas-video-frame">
-<a class="xmas-cartoon-link"
-   href="https://tvzov.pages.dev/tv/mult.html"
-   target="_blank"
-   title="🎬 ЛУЧШИЕ МУЛЬТФИЛЬМЫ НОН-СТОП">
+
 	<video class="xmas-dance-layer"
        autoplay
        loop
@@ -1411,7 +1380,6 @@ font-family: "Doto", "Roboto Condensed", sans-serif;
        playsinline>
     <source src="/img/xmas-dance-bg.webm" type="video/webm">
 	</video>
-	</a>
 <!-- Random text layer -->
 <div id="wordLayer"></div>
 
